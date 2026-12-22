@@ -1,0 +1,16 @@
+FROM orbslam:latest
+ARG BUILD_JOBS=4
+WORKDIR /workspace
+RUN apt-get -o Acquire::Retries=3 update \
+    && apt-get -o Acquire::Retries=3 install -y --no-install-recommends \
+         libgoogle-glog-dev libgtest-dev libsuitesparse-dev libzip-dev \
+    && rm -rf /var/lib/apt/lists/*
+RUN git init LDSO \
+    && cd LDSO \
+    && git fetch --depth 1 https://github.com/tum-vision/LDSO.git 9b0c48cfd3b3ee95a8dbf1aef2371ed4fca6f81a \
+    && git checkout --detach FETCH_HEAD \
+    && sed -i "1i #include <cstddef>\\n#include <cstdint>\\n#include <iostream>\\n#include <string>" thirdparty/DBoW3/src/BowVector.h \
+    && sed -i "s/^NUM_PROC=4/NUM_PROC=$BUILD_JOBS/" make_project.sh \
+    && bash -e make_project.sh
+WORKDIR /workspace/LDSO
+CMD ["./bin/run_dso_euroc", "preset=0", "nogui=1", "files=/datasets/MH_01_easy/mav0/cam0", "output=/output/ldso/results.txt"]

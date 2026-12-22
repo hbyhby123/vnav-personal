@@ -2,6 +2,8 @@
 
 [Course home](../README.md) · [中文导读](README.md) · [English report](deliverables/LAB9_Visual_SLAM_Experiment_Report_EN.pdf) · [中文报告](deliverables/LAB9_视觉SLAM实验报告.pdf)
 
+[Download the individual submission](submission/Lab9_个人提交包_黄博宇_24020036026.zip) · [Member 5 evidence](evidence/D7/README.md) · [Three-system plot](evidence/D7/10_Three_systems.png)
+
 ## Group 8 · Boyu Huang · Member 5
 
 I handled D7, the LDSO run and the three-system comparison. I built the [Docker environment](https://github.com/hbyhby123/vnav-codes/blob/234f7c886ec000eec85b0f7dc58ca1bb2f641163/lab9/Dockerfile_LDSO), ran the MH_01_easy sequence and verified the [keyframe output](https://github.com/hbyhby123/vnav-codes/blob/234f7c886ec000eec85b0f7dc58ca1bb2f641163/lab9/output/ldso/results.txt) against the [run log](https://github.com/hbyhby123/vnav-codes/blob/234f7c886ec000eec85b0f7dc58ca1bb2f641163/lab9/output/logs/run-summary.txt). The 707 keyframes span 183.30 seconds. Of these, 692 matched the reference within 10 ms.

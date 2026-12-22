@@ -2,6 +2,8 @@
 
 [返回课程首页](../README.md) · [中文报告](deliverables/LAB9_视觉SLAM实验报告.pdf) · [English report](deliverables/LAB9_Visual_SLAM_Experiment_Report_EN.pdf) · [English guide](README_EN.md) · [报告索引](deliverables/README.md)
 
+[完整个人提交包 ZIP](submission/Lab9_个人提交包_黄博宇_24020036026.zip) · [分工五实验材料](evidence/D7/README.md) · [三系统对比图](evidence/D7/10_Three_systems.png)
+
 ## 第 8 组 · 黄博宇负责分工五
 
 我负责 D7 的 LDSO 运行与三系统对比。第 1 页说明团队分工，第 14 页给出三系统轨迹图、尺度校正和误差分析，第 15 页列出复现命令。
