@@ -1,0 +1,29 @@
+[build-orbslam.log | final 8 lines]
+Step 10/11 : COPY run_orbslam.sh run_orbslam.sh
+ ---> c234130e5ddf
+Step 11/11 : CMD bash /workspace/run_orbslam.sh
+ ---> Running in dc499ee2308e
+ ---> Removed intermediate container dc499ee2308e
+ ---> 76f47d7f9d69
+Successfully built 76f47d7f9d69
+Successfully tagged orbslam:latest
+
+[build-kimera.log | final 8 lines]
+Step 2/3 : COPY run_kimera.sh /workspace/run_kimera.sh
+ ---> 7920b4f47dd4
+Step 3/3 : CMD ["bash", "/workspace/run_kimera.sh"]
+ ---> Running in 4f72d4d228bb
+ ---> Removed intermediate container 4f72d4d228bb
+ ---> 6ba61446f337
+Successfully built 6ba61446f337
+Successfully tagged kimera:latest
+
+[build-ldso.log | final 8 lines]
+ ---> Removed intermediate container 6021b8775933
+ ---> 3af660f9115e
+Step 7/7 : CMD ["./bin/run_dso_euroc", "preset=0", "nogui=1", "files=/datasets/MH_01_easy/mav0/cam0", "output=/output/ldso/results.txt"]
+ ---> Running in c9244b5f5234
+ ---> Removed intermediate container c9244b5f5234
+ ---> d7996bdcc54a
+Successfully built d7996bdcc54a
+Successfully tagged ldso:latest

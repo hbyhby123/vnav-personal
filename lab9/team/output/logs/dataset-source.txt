@@ -1,0 +1,6 @@
+EuRoC MAV Dataset, Machine Hall MH_01_easy, ASL archive.
+Dataset DOI: https://doi.org/10.3929/ethz-b-000690084
+Archive mirror: https://huggingface.co/datasets/GlowBond/EuRoC_MAV_Dataset
+Member: machine_hall/MH_01_easy/MH_01_easy.zip
+SHA-256: 5f4ecbc563e7bf04950efab76fc3b14e126d4c91a1dd1134c33124fe18a4bfc6
+Expected image timestamps: UZ-SLAMLab/ORB_SLAM3 Stereo-Inertial EuRoC MH01 list, 3682 stereo pairs.

@@ -1,0 +1,6 @@
+evo==1.38.1
+reportlab>=4,<6
+numpy
+scipy
+PyYAML
+matplotlib

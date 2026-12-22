@@ -1,0 +1,122 @@
+{
+  "orb-slam3": {
+    "outputs": 3678,
+    "matched": 3638,
+    "position_rmse_cm": 4.584033544388167,
+    "angle_rmse_deg": 1.266796361307626,
+    "shared": {
+      "position_rmse_cm": 4.561311538517146,
+      "angle_rmse_deg": 1.2686562811248219,
+      "median_cm": 4.675564709490691,
+      "p95_cm": 7.120002814530623,
+      "axis_rmse_cm": [
+        2.6658845141416454,
+        3.588854453800185,
+        0.9048460742623472
+      ],
+      "refit_rmse_cm": 4.546289106772967,
+      "intervals": {
+        "0-60s": {
+          "pairs": 232,
+          "rmse_cm": 4.8259697930626215,
+          "squared_error_share": 0.3066156385236467
+        },
+        "60-120s": {
+          "pairs": 300,
+          "rmse_cm": 5.18014900976809,
+          "squared_error_share": 0.45681765317279854
+        },
+        "120-160s": {
+          "pairs": 200,
+          "rmse_cm": 3.852585037221586,
+          "squared_error_share": 0.168450219480398
+        },
+        "160-185s": {
+          "pairs": 115,
+          "rmse_cm": 3.2307893854552443,
+          "squared_error_share": 0.06811648882315653
+        }
+      },
+      "displacement": {
+        "1s": {
+          "pairs": 822,
+          "rmse_cm": 1.1365411643742613
+        },
+        "5s": {
+          "pairs": 777,
+          "rmse_cm": 2.6289538995570076
+        },
+        "10s": {
+          "pairs": 718,
+          "rmse_cm": 3.8800536219432478
+        }
+      }
+    }
+  },
+  "kimera-vio": {
+    "outputs": 858,
+    "matched": 847,
+    "position_rmse_cm": 16.796756735916485,
+    "angle_rmse_deg": 2.3676745042242078,
+    "shared": {
+      "position_rmse_cm": 16.796756735916485,
+      "angle_rmse_deg": 2.3676745042242078,
+      "median_cm": 15.248710492582651,
+      "p95_cm": 26.495963778146418,
+      "axis_rmse_cm": [
+        11.600077146695972,
+        9.649299997315174,
+        7.379719276372982
+      ],
+      "refit_rmse_cm": 16.79675673591645,
+      "intervals": {
+        "0-60s": {
+          "pairs": 232,
+          "rmse_cm": 20.562888231271177,
+          "squared_error_share": 0.41050829719901966
+        },
+        "60-120s": {
+          "pairs": 300,
+          "rmse_cm": 12.164870221463472,
+          "squared_error_share": 0.18578127525877391
+        },
+        "120-160s": {
+          "pairs": 200,
+          "rmse_cm": 11.66205346614825,
+          "squared_error_share": 0.11382712761989587
+        },
+        "160-185s": {
+          "pairs": 115,
+          "rmse_cm": 24.543122537544253,
+          "squared_error_share": 0.2898832999223106
+        }
+      },
+      "displacement": {
+        "1s": {
+          "pairs": 822,
+          "rmse_cm": 2.1308638890264042
+        },
+        "5s": {
+          "pairs": 777,
+          "rmse_cm": 6.927028423258739
+        },
+        "10s": {
+          "pairs": 718,
+          "rmse_cm": 11.0312478815896
+        }
+      }
+    }
+  },
+  "shared_count": 847,
+  "orb_lower_position_error": 843,
+  "ldso": {
+    "outputs": 707,
+    "matched": 692,
+    "fitted_scale": 1.519689677012761,
+    "camera_se3_rmse_cm": 156.97934902572555,
+    "camera_sim3_rmse_cm": 2.795461834280549,
+    "body_scale": 1.5133044350329516,
+    "body_sim3_rmse_cm": 4.031039332016749,
+    "keyframe_span_s": 183.29999995231628
+  }
+}

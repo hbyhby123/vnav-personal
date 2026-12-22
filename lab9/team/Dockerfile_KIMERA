@@ -1,0 +1,101 @@
+ARG KIMERA_BASE=ubuntu:22.04
+FROM ${KIMERA_BASE}
+WORKDIR /workspace
+ARG BUILD_JOBS=4
+ARG UBUNTU_MIRROR
+
+# To avoid tzdata asking for geographic location...
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN if [ -n "$UBUNTU_MIRROR" ]; then \
+      sed -i "s#http://archive.ubuntu.com/ubuntu#${UBUNTU_MIRROR}#g; s#http://security.ubuntu.com/ubuntu#${UBUNTU_MIRROR}#g" /etc/apt/sources.list; \
+    fi \
+    && apt-get -o Acquire::Retries=3 update \
+    && apt-get -o Acquire::Retries=3 install -y --no-install-recommends \
+         build-essential \
+         ca-certificates \
+         cmake \
+         git \
+         gfortran \
+         libatlas-base-dev \
+         libavcodec-dev \
+         libavformat-dev \
+         libboost-all-dev \
+         libdc1394-dev \
+         libeigen3-dev \
+         libgflags-dev \
+         libglw1-mesa-dev \
+         libglew-dev \
+         libgoogle-glog-dev \
+         libgtk2.0-dev \
+         libjpeg-dev \
+         libopencv-dev \
+         libopencv-contrib-dev \
+         libpng-dev \
+         libpython3-dev \
+         libssl-dev \
+         libswscale-dev \
+         libtbb-dev \
+         libtiff-dev \
+         pkg-config \
+         unzip \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN git clone --depth 1 --branch 4.2 https://github.com/borglab/gtsam.git \
+    && cd gtsam \
+    && mkdir build \
+    && cd build \
+    && cmake .. -DCMAKE_INSTALL_PREFIX=/usr/local \
+                -DCMAKE_BUILD_TYPE=Release \
+                -DGTSAM_BUILD_WITH_MARCH_NATIVE=OFF \
+                -DGTSAM_BUILD_TESTS=OFF \
+                -DGTSAM_BUILD_EXAMPLES_ALWAYS=OFF \
+                -DCMAKE_BUILD_TYPE=Release \
+                -DGTSAM_BUILD_UNSTABLE=ON \
+                -DGTSAM_POSE3_EXPMAP=ON \
+                -DGTSAM_ROT3_EXPMAP=ON \
+                -DGTSAM_TANGENT_PREINTEGRATION=OFF \
+                -DGTSAM_USE_SYSTEM_EIGEN=ON \
+    && make -j"$BUILD_JOBS" install
+
+RUN git clone https://github.com/marcusabate/opengv \
+    && cd opengv \
+    && git apply march_native_disable.patch \
+    && mkdir build \
+    && cd build \
+    && cmake .. -DCMAKE_BUILD_TYPE=Release \
+                -DCMAKE_INSTALL_PREFIX=/usr/local \
+    && make -j"$BUILD_JOBS" install
+
+RUN git clone https://github.com/dorian3d/DBoW2.git \
+    && cd DBoW2 \
+    && mkdir build \
+    && cd build \
+    && cmake .. \
+    && make -j"$BUILD_JOBS" install
+
+ARG RPGO_REV=ab3fe8c30dd587f5b2ba4ca276bf92cbd593dcf5
+RUN git init Kimera-RPGO \
+    && cd Kimera-RPGO \
+    && git fetch --depth 1 https://github.com/MIT-SPARK/Kimera-RPGO.git "$RPGO_REV" \
+    && git checkout --detach FETCH_HEAD \
+    && mkdir build \
+    && cd build \
+    && cmake .. -DCMAKE_BUILD_TYPE=Release \
+    && make -j"$BUILD_JOBS" install
+
+ARG KIMERA_REV=2c7dff1941088e9fe9028f623afb2897451ff2ef
+RUN git init Kimera-VIO \
+    && cd Kimera-VIO \
+    && git fetch --depth 1 https://github.com/MIT-SPARK/Kimera-VIO.git "$KIMERA_REV" \
+    && git checkout --detach FETCH_HEAD \
+    && sed -i "s/cv::viz::Color::red()/cv::Scalar(0, 0, 255)/" src/frontend/RgbdCamera.cpp \
+    && sed -i "24i #include <opencv2/viz.hpp>" include/kimera-vio/mesh/MeshOptimization.h \
+    && mkdir build \
+    && cd build \
+    && cmake .. -DCMAKE_BUILD_TYPE=Release \
+                -DKIMERA_BUILD_TESTS=OFF \
+    && make -j"$BUILD_JOBS" install
+
+COPY run_kimera.sh run_kimera.sh
+CMD bash run_kimera.sh
